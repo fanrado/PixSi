@@ -420,8 +420,9 @@ def run_SP_tred(ctx,input,kernelresp):
               help="Placeholder")
 @click.option("-k","--kernelresp",type=click.Path(),required=False,
               help="Path to Field Response")
+@click.option("-o", "--output", type=str, required=False, help="Output path")
 @click.pass_context
-def run_SP_tred_burst(ctx,input,kernelresp):
+def run_SP_tred_burst(ctx,input,kernelresp, output):
     '''
         Run Signal Processing on TRED output with simulated burst mode
     '''
@@ -450,7 +451,7 @@ def run_SP_tred_burst(ctx,input,kernelresp):
  #   plt.show()
     
    
-    device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
+    device = torch.device("cuda:1") if torch.cuda.is_available() else torch.device("cpu")
        
     
     ker = pixsi.deconv3d_torch.Kernel3D(response,device=device)
@@ -459,21 +460,24 @@ def run_SP_tred_burst(ctx,input,kernelresp):
     
     
     # Choose if you want to do sand alone tests with toy simulation or run deconvolution on TRED/Data input
-    dotests=False
+    dotests=False #False
     
-    run_data=True
+    run_data=True #True
     
     
     if dotests:
         pixsi.deconv_visual_checks.run_demo(
             ker, t0=380, threshold=5,
-            ramp_pre=None, lam0=1e-2, lam_hf=180, lam_exp=3.0, taper_frac=0.1,align="model", align_fractional=False
+            ramp_pre=None, lam0=1e-2, lam_hf=180, lam_exp=3.0, taper_frac=0.1,align="model", align_fractional=False,
+            output_folder=output,
+            figname='deconv_visual_checks'
         )
 
 
         pixsi.deconv_visual_checks.run_perfect_reco_check(
             ker, t0=380, sigma=4.0, total_charge=100.0,
-            lam0=0, taper_frac=0.0, use_gaussian=True, gauss_sigma_frac=500
+            lam0=0, taper_frac=0.0, use_gaussian=True, gauss_sigma_frac=500,
+            output_folder=output
         )
     
     
@@ -490,6 +494,8 @@ def run_SP_tred_burst(ctx,input,kernelresp):
         align="model", align_fractional=True,
         clamp_nonneg=False,
         show=True,
+        output_folder=output,
+        figname='deconv3d_demo'
         )
 
     def shift_1d(arr, k):
@@ -527,7 +533,8 @@ def run_SP_tred_burst(ctx,input,kernelresp):
             # plotting
             pixels_to_plot=[(342,109),(343,109)],
             show_maps=True,
-            show=True
+            show=True,
+            output_folder=output,
         )
 #    dt_map = None
 #    dt=None

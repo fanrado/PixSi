@@ -382,7 +382,9 @@ def run_demo(
     clamp_nonneg: bool = False,
     deconv_domain: str = "dy",
     # plotting
-    show: bool = True
+    show: bool = True,
+    output_folder: str="",
+    figname: str = ""
 ) -> Dict[str, Any]:
     """
     Full 3D deconvolution demo over a 13x13 patch with two injected sources.
@@ -532,7 +534,9 @@ def run_demo(
             ax_c.legend(loc="best", fontsize=9)
 
         plt.tight_layout()
-        plt.show()
+        # plt.show()
+        plt.savefig(f'{output_folder}/{figname}.png', dpi=300)
+        plt.close(fig)
 
     return dict(
         K=K, Lt=Lt, Kx=Kx, Ky=Ky,

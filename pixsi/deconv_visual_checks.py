@@ -233,7 +233,9 @@ def run_demo(
     use_gaussian: bool = True,
     gauss_sigma_frac: float = 0.05,
     align: str = "off",             # "off", "dy_k", "centroid", "model"
-    align_fractional: bool = False  # use sub-sample phase shift
+    align_fractional: bool = False,  # use sub-sample phase shift
+    output_folder: str ="output",
+    figname: str = ''
 ) -> Dict[str, np.ndarray]:
 
     k_pre = _to_numpy_center_trace(kernel_or_k1d)
@@ -330,7 +332,9 @@ def run_demo(
         ax.set_xlabel("time (samples)")
         #ax.set_title("Single-pixel: ramped-linear densify + frequency-shaped Wiener deconvolution")
         ax.legend(loc="best"); ax.grid(True, alpha=0.25)
-        plt.tight_layout(); plt.show()
+        plt.tight_layout(); #plt.show()
+        plt.savefig(f'{output_folder}/{figname}.png', dpi=300)
+        plt.close(fig)
 
     return dict(
         t=t, k_pre=k_pre, q_true=q_true, dy=dy, y_cum=y_cum,
@@ -353,6 +357,7 @@ def run_perfect_reco_check(
     use_gaussian: bool = True,
     gauss_sigma_frac: float = 0.20,
     show: bool = True,
+    output_folder: str = "output"
 ):
     """
     Identity test: q_true --(conv by k_pre)--> dy  --(our deconv)--> q_hat  ~ q_true
@@ -391,6 +396,8 @@ def run_perfect_reco_check(
         ax.set_xlabel("time (samples)")
         ax.legend(loc="best"); ax.grid(True, alpha=0.25)
         ax.set_title("Perfect inversion check (no densify / no thresholding)")
-        plt.tight_layout(); plt.show()
+        plt.tight_layout(); #plt.show()
+        plt.savefig(f'{output_folder}/perfect_reco_check.png', dpi=300)
+        plt.close(fig)
 
     return dict(t=t, q_true=q_true, q_hat=q_hat, dy=dy, rel_rmse=rel_rmse)

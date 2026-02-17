@@ -178,12 +178,12 @@ def extract_TRED_test(file_name):
     grid = False
     
     if not grid:
-        key_meas = 'hits_tpc0_batch10'
-        key_meas_loc = 'hits_tpc0_batch10_location'
-        key_tru = 'effq_tpc0_batch10'
-        key_tru_loc = 'effq_tpc0_batch10_location'
-        key_wf = 'current_tpc0_batch10'
-        key_wf_loc = 'current_tpc0_batch10_location'
+        key_meas = 'hits_tpc0_batch11'
+        key_meas_loc = 'hits_tpc0_batch11_location'
+        key_tru = 'effq_tpc0_batch11'
+        key_tru_loc = 'effq_tpc0_batch11_location'
+        key_wf = 'current_tpc0_batch11'
+        key_wf_loc = 'current_tpc0_batch11_location'
     else:
         key_meas = 'hits_tpc5_batch0'
         key_meas_loc = 'hits_tpc5_batch0_location'
@@ -195,12 +195,12 @@ def extract_TRED_test(file_name):
     point_charge = True
     
     if point_charge:
-        key_meas = 'hits_tpc0_batch0'
-        key_meas_loc = 'hits_tpc0_batch0_location'
-        key_tru = 'effq_tpc0_batch0'
-        key_tru_loc = 'effq_tpc0_batch0_location'
-        key_wf = 'current_tpc0_batch0'
-        key_wf_loc = 'current_tpc0_batch0_location'
+        key_meas = 'hits_tpc0_batch11' ## measurement
+        key_meas_loc = 'hits_tpc0_batch11_location' 
+        key_tru = 'effq_tpc0_batch11' ## true charge (effective charge)
+        key_tru_loc = 'effq_tpc0_batch11_location'
+        key_wf = 'current_tpc0_batch11' ## waveform
+        key_wf_loc = 'current_tpc0_batch11_location'
     
     with np.load(file_name, allow_pickle=True) as data:
         if key_meas in data:

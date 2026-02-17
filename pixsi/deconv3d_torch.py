@@ -703,7 +703,7 @@ class Deco3D:
             if hasattr(kernel_or_K, "K_delta") and torch.is_tensor(kernel_or_K.K_delta):
                 device = kernel_or_K.K_delta.device
             else:
-                device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+                device = torch.device("cuda:1" if torch.cuda.is_available() else "cpu")
         self.device = device
         self.dtype = dtype
 
@@ -896,6 +896,7 @@ class Deco3D:
         show: bool = True,
         # return control
         return_torch: bool = False,
+        output_folder: str=""
     ) -> Dict[str, Any]:
         print("Run GPU version of Deconvolution")
         y_cum_dense, dy_meas, meas_times_dict, meas_vals_dict = self._build_dense_from_measurements(
@@ -1034,7 +1035,9 @@ class Deco3D:
                 ax_bot.legend(loc="best", fontsize=9)
 
             plt.tight_layout()
-            plt.show()
+            # plt.show()
+            plt.savefig(f'{output_folder}/deco3d_pixel_plots.png', dpi=300)
+            plt.close(fig)
 
             if show_maps:
                 q_true_sum = q_true_np.sum(axis=0) if q_true_np.size else np.zeros((Nx, Ny))
@@ -1050,7 +1053,10 @@ class Deco3D:
                 axm[2].set_title("Total deconvolved  ∑$_t \\hat q$"); plt.colorbar(im2, ax=axm[2], fraction=0.046, pad=0.04)
                 for a in axm:
                     a.set_xlabel("x"); a.set_ylabel("y")
-                plt.tight_layout(); plt.show()
+                plt.tight_layout(); #plt.show()
+        
+                plt.savefig(f'{output_folder}/deco3d_total_charge_maps.png', dpi=300)
+                plt.close(fig)
 
         # ----- Total charge diagnostics -----
         total_true = float(q_true.double().sum().item()) if q_true.numel() else 0.0
